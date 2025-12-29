@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria Black | Aline Osorio</title>
+    <meta name="description" content="Mentoria de elite para construção de Agências de IA.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Premium) + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premium: {
+                            black: '#050505',
+                            charcoal: '#0F0F0F',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA8C2C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'], // Fonte de Luxo
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%)',
+                        'dark-gradient': 'linear-gradient(to bottom, #1a1a1a, #000000)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in': 'slideIn 0.5s ease-out forwards',
+                        'fade-out': 'fadeOut 0.5s ease-in forwards',
+                        'shimmer': 'shimmer 2s infinite linear',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #050505;
+            color: #f8f8f8;
+            overflow-x: hidden;
+        }
+
+        /* Texto Dourado Metálico */
+        .text-gold {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA8C2C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Botão Premium */
+        .btn-premium {
+            background: linear-gradient(135deg, #BF953F 0%, #B38728 100%);
+            color: #000;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-premium:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+        }
+
+        /* Cards com efeito Glass e Borda Dourada Fina */
+        .card-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Notificações */
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        
+        .toast-card {
+            background: linear-gradient(to right, #1a1a1a, #0f0f0f);
+            border-left: 3px solid #D4AF37; /* Borda lateral Dourada */
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            border-right: 1px solid #333;
+            padding: 12px 20px;
+            border-radius: 4px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 340px;
+            max-width: 90vw;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- CONTAINER DE NOTIFICAÇÕES -->
+    <div id="notification-container"></div>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="bg-premium-charcoal border-b border-premium-gold/20 py-3 text-center">
+        <p class="text-[10px] md:text-xs font-serif tracking-[0.2em] text-premium-gold uppercase">
+            Aplicações Abertas para o Grupo Black • 2026
+        </p>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="min-h-screen flex items-center justify-center py-12 px-4 relative overflow-hidden bg-dark-gradient">
+        <!-- Background Glow sutil -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-premium-gold/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-5xl w-full text-center z-10">
+            
+            <div class="mb-6 inline-block border border-premium-gold/30 px-6 py-2 rounded-full bg-black/50 backdrop-blur-md">
+                <span class="text-premium-gold text-xs tracking-widest uppercase font-serif">Aline Osorio • Official Mentorship</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-7xl text-white mb-6 leading-tight">
+                CONSTRUA SUA <span class="italic text-gold">AGÊNCIA DE IA</span><br>
+                DE ALTO PADRÃO.
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Pare de vender prompts baratos. Aprenda a estruturar, precificar e vender contratos de <strong>R$ 10.000+</strong> com acompanhamento pessoal.
+            </p>
+
+            <!-- VSL PLACEHOLDER PREMIUM -->
+            <div class="w-full max-w-4xl mx-auto aspect-video card-glass rounded-lg mb-12 flex items-center justify-center group cursor-pointer relative overflow-hidden shadow-2xl shadow-premium-gold/10">
+                <!-- 
+                     AJUSTE MANTIDO: object-[50%_25%] para enquadramento perfeito da expert 
+                -->
+                <img src="foto2.png" alt="Mentoria Preview" class="absolute inset-0 w-full h-full object-cover object-[50%_25%] opacity-50 grayscale hover:grayscale-0 transition duration-700 ease-in-out">
+                
+                <!-- Overlay Gradiente Dark -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 opacity-90"></div>
+
+                <!-- Botão de Play Dourado -->
+                <div class="z-10 w-24 h-24 rounded-full border border-premium-gold/50 flex items-center justify-center pl-1 backdrop-blur-sm group-hover:scale-105 transition duration-500">
+                    <div class="w-16 h-16 bg-premium-gold rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+                        <i class="fas fa-play text-2xl text-black ml-1"></i>
+                    </div>
+                </div>
+                <p class="absolute bottom-6 text-xs tracking-widest uppercase text-premium-gold z-10">Assista à apresentação</p>
+            </div>
+
+            <!-- CTA PREMIUM -->
+            <div class="flex flex-col items-center">
+                <a href="#checkout" class="btn-premium py-5 px-12 rounded-sm text-lg font-bold tracking-widest uppercase">
+                    Aplicar para a Mentoria
+                </a>
+                <p class="mt-6 text-[10px] text-gray-500 tracking-widest uppercase flex items-center gap-2">
+                    <i class="fas fa-lock text-premium-gold"></i> Grupo Secreto • Acesso Vitalício
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- DIFERENCIAÇÃO (High Ticket) -->
+    <section class="py-24 px-4 bg-[#0a0a0a] border-t border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl text-white mb-4">O JOGO MUDOU.</h2>
+                <div class="h-1 w-24 bg-premium-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Lado Esquerdo: O Amador -->
+                <div class="p-8 border border-gray-800 rounded-sm opacity-60 hover:opacity-100 transition duration-500">
+                    <h3 class="font-serif text-2xl text-gray-400 mb-6">O "Guru" de Cursos</h3>
+                    <ul class="space-y-6 text-gray-500 font-light">
+                        <li class="flex items-start gap-4">
+                            <span class="text-red-900 text-xl">✕</span>
+                            <p>Vende e-books e prompts de R$ 97.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-red-900 text-xl">✕</span>
+                            <p>Te ensina teoria, mas nunca fechou um contrato B2B.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-red-900 text-xl">✕</span>
+                            <p>Você é apenas um número em um grupo de Telegram.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Lado Direito: A Mentoria (Destak) -->
+                <div class="card-glass p-10 rounded-sm relative transform md:-translate-y-4">
+                    <div class="absolute -top-3 right-10 bg-premium-gold text-black text-[10px] font-bold px-3 py-1 uppercase tracking-widest">
+                        Standard Osorio
+                    </div>
+                    <h3 class="font-serif text-3xl text-white mb-8 italic">Mentoria Black</h3>
+                    <ul class="space-y-6 text-gray-200 font-light">
+                        <li class="flex items-start gap-4">
+                            <span class="text-premium-gold text-xl">✦</span>
+                            <p>Acesso direto ao meu <strong>WhatsApp Pessoal</strong>.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-premium-gold text-xl">✦</span>
+                            <p>Contratos Jurídicos blindados (Valor: R$ 5.000).</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-premium-gold text-xl">✦</span>
+                            <p>Networking com empresários que faturam múltiplos 7 dígitos.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDS DE VALOR (Mármore/Glass) -->
+    <section class="py-24 px-4 bg-black relative">
+        <!-- Textura de fundo sutil -->
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/black-linen.png')]"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="font-serif text-3xl md:text-4xl text-center mb-16 text-white">ESTRUTURA DE <span class="text-gold">LEGADO</span></h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="border border-gray-800 bg-[#0F0F0F] p-8 hover:border-premium-gold/50 transition duration-500 group">
+                    <div class="text-premium-gold text-3xl mb-6 group-hover:scale-110 transition duration-500"><i class="fas fa-gem"></i></div>
+                    <h3 class="font-serif text-xl text-white mb-4">Posicionamento High Ticket</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Como transformar sua imagem para que empresas implorem para pagar caro pelo seu serviço de IA.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="border border-gray-800 bg-[#0F0F0F] p-8 hover:border-premium-gold/50 transition duration-500 group">
+                    <div class="text-premium-gold text-3xl mb-6 group-hover:scale-110 transition duration-500"><i class="fas fa-chess-king"></i></div>
+                    <h3 class="font-serif text-xl text-white mb-4">Negociação & Fechamento</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Scripts de reuniões usados com CEOs e Diretores. Saiba exatamente o que falar para fechar contratos anuais.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="border border-gray-800 bg-[#0F0F0F] p-8 hover:border-premium-gold/50 transition duration-500 group">
+                    <div class="text-premium-gold text-3xl mb-6 group-hover:scale-110 transition duration-500"><i class="fas fa-infinity"></i></div>
+                    <h3 class="font-serif text-xl text-white mb-4">Escala da Operação</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Processos para contratar equipe e automatizar a entrega, permitindo que você foque apenas na estratégia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A MENTORA (Luxo) -->
+    <section class="py-24 px-4 bg-gradient-to-b from-[#0a0a0a] to-black">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            
+            <!-- Foto com moldura dourada -->
+            <div class="w-full md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border border-premium-gold/30"></div>
+                <div class="absolute -bottom-4 -right-4 w-full h-full border border-premium-gold/30"></div>
+                <img src="foto.png" alt="Aline Osorio" class="relative w-full shadow-2xl grayscale hover:grayscale-0 transition duration-1000 ease-in-out z-10">
+            </div>
+
+            <div class="w-full md:w-1/2">
+                <p class="font-serif text-premium-gold italic text-xl mb-4">A Mente por trás do Método</p>
+                <h2 class="font-serif text-5xl text-white mb-8">ALINE OSORIO</h2>
+                
+                <div class="w-20 h-px bg-gray-700 mb-8"></div>
+
+                <p class="text-gray-400 mb-6 font-light text-lg leading-relaxed">
+                    Não sou apenas uma especialista em IA. Sou uma empresária que validou cada passo no campo de batalha, fechando contratos de alto valor com grandes corporações.
+                </p>
+                <p class="text-gray-400 mb-10 font-light text-lg leading-relaxed">
+                    Minha missão com a <strong>Mentoria Black</strong> é selecionar um grupo restrito de profissionais para replicar minha estrutura de agência e dominar o mercado em 2026.
+                </p>
+                
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" alt="Assinatura" class="h-12 opacity-50 filter invert">
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA (Black Card Style) -->
+    <section id="checkout" class="py-24 px-4 bg-black relative flex justify-center">
+        <!-- Luz de fundo -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-premium-gold/10 rounded-full filter blur-[120px]"></div>
+
+        <div class="max-w-4xl w-full relative z-10">
+            <div class="card-glass rounded-lg overflow-hidden relative border-t border-premium-gold/40">
+                
+                <!-- Header do Card -->
+                <div class="bg-premium-gold p-1"></div> <!-- Linha dourada topo -->
+                
+                <div class="p-10 md:p-16 text-center">
+                    <span class="font-serif italic text-gray-400 text-lg">Investimento Exclusivo</span>
+                    <h2 class="font-serif text-4xl md:text-6xl text-white mt-4 mb-2">BLACK MEMBERSHIP</h2>
+                    <p class="text-premium-gold tracking-widest text-xs uppercase mb-10">Limited Access • 2026 Edition</p>
+
+                    <div class="flex flex-col md:flex-row justify-center gap-8 mb-12 text-left max-w-2xl mx-auto border-t border-b border-gray-800 py-8">
+                        <div class="flex-1">
+                            <h4 class="text-white font-serif mb-2">01. Mentoria</h4>
+                            <p class="text-gray-500 text-sm">8 Encontros Ao Vivo + Acesso direto.</p>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-white font-serif mb-2">02. Black Box</h4>
+                            <p class="text-gray-500 text-sm">Contratos, Propostas e Planilhas.</p>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-white font-serif mb-2">03. Networking</h4>
+                            <p class="text-gray-500 text-sm">Grupo exclusivo de empresários.</p>
+                        </div>
+                    </div>
+
+                    <!-- Preço -->
+                    <div class="mb-10">
+                        <p class="text-gray-600 line-through mb-2 font-serif">R$ 15.000,00</p>
+                        <div class="flex justify-center items-baseline gap-2">
+                            <span class="text-2xl text-gray-400 font-light">12x</span>
+                            <span class="text-6xl md:text-7xl font-serif text-white">499</span>
+                            <span class="text-xl text-gray-400 font-light">,90</span>
+                        </div>
+                        <p class="text-premium-gold mt-2 font-light">ou R$ 4.999,00 à vista</p>
+                    </div>
+
+                    <a href="#" class="btn-premium py-6 px-12 w-full block rounded-sm text-xl font-bold tracking-widest uppercase mb-6">
+                        GARANTIR MINHA VAGA
+                    </a>
+
+                    <!-- Timer Elegante -->
+                    <p class="font-mono text-gray-500 text-sm" id="countdown">Oferta encerra em: 00:14:59</p>
+
+                    <div class="mt-8 flex items-center justify-center gap-2 opacity-50">
+                        <i class="fas fa-shield-alt text-gray-400"></i>
+                        <span class="text-xs text-gray-400 uppercase tracking-wide">Garantia Incondicional de 7 Dias</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Mínimalista -->
+    <section class="py-20 px-4 bg-[#050505]">
+        <div class="max-w-3xl mx-auto divide-y divide-gray-900">
+            <div class="py-6">
+                <h3 class="text-white font-serif text-lg mb-2">Para quem é esta mentoria?</h3>
+                <p class="text-gray-500 font-light text-sm">Para quem deseja criar um negócio de verdade, não apenas uma renda extra. Focamos em B2B e tickets altos.</p>
+            </div>
+            <div class="py-6">
+                <h3 class="text-white font-serif text-lg mb-2">Qual o nível de acompanhamento?</h3>
+                <p class="text-gray-500 font-light text-sm">Você terá acesso a encontros em grupo no Zoom onde poderá abrir seu microfone e tirar dúvidas diretamente comigo.</p>
+            </div>
+            <div class="py-6">
+                <h3 class="text-white font-serif text-lg mb-2">Tenho garantia?</h3>
+                <p class="text-gray-500 font-light text-sm">Sim. Se em 7 dias você achar que o conteúdo não é de alto nível, devolvemos 100% do valor.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 text-center border-t border-gray-900">
+        <p class="text-premium-gold font-serif text-xl mb-4">ALINE OSORIO</p>
+        <p class="text-gray-600 text-xs tracking-widest uppercase">&copy; 2026 Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- STICKY CTA MOBILE (Gold) -->
+    <div class="fixed bottom-0 left-0 w-full bg-[#0a0a0a] border-t border-premium-gold/30 p-4 md:hidden z-50">
+        <a href="#checkout" class="block bg-premium-gold text-black font-bold text-center py-3 rounded-sm shadow-lg uppercase text-xs tracking-widest">
+            Aplicar Agora
+        </a>
+    </div>
+
+    <!-- SCRIPT LÓGICA (Mantido) -->
+    <script>
+        // --- Nomes para prova social (Mais corporativo) ---
+        const nomes = [
+            "Dr. Roberto M.", "Agência V.", "Carlos Eduardo", "Lívia Arq.", "Eng. Felipe", 
+            "Mariana CEO", "Grupo Alpha", "Ricardo T.", "Juliana Adv.", "Tech Solutions"
+        ];
+
+        let slots = 15; // Menos vagas para gerar mais exclusividade no High Ticket
+
+        function showToast(htmlContent) {
+            const container = document.getElementById('notification-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-card animate-slide-in';
+            toast.innerHTML = htmlContent;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('animate-slide-in');
+                toast.classList.add('animate-fade-out');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+
+        function triggerSale() {
+            if (slots <= 1) return;
+
+            const randomName = nomes[Math.floor(Math.random() * nomes.length)];
+
+            // Estilo Premium na Notificação
+            const saleHtml = `
+                <div class="text-premium-gold text-xl">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div>
+                    <p class="font-serif text-sm text-white italic">${randomName}</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-wide">Novo Membro Black</p>
+                </div>
+            `;
+
+            showToast(saleHtml);
+
+            setTimeout(() => {
+                triggerScarcity();
+            }, 4000);
+        }
+
+        function triggerScarcity() {
+            slots--;
+            
+            const scarcityHtml = `
+                <div class="text-red-500 text-xl">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div>
+                    <p class="font-serif text-sm text-white">ÚLTIMAS VAGAS</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-wide">Apenas <span class="text-white">${slots}</span> disponíveis.</p>
+                </div>
+            `;
+
+            showToast(scarcityHtml);
+        }
+
+        window.onload = function () {
+            var fifteenMinutes = 60 * 15,
+                display = document.querySelector('#countdown');
+            
+            (function startTimer(duration, display) {
+                var timer = duration, minutes, seconds;
+                setInterval(function () {
+                    minutes = parseInt(timer / 60, 10);
+                    seconds = parseInt(timer % 60, 10);
+                    minutes = minutes < 10 ? "0" + minutes : minutes;
+                    seconds = seconds < 10 ? "0" + seconds : seconds;
+                    display.textContent = "Oferta encerra em: 00:" + minutes + ":" + seconds;
+                    if (--timer < 0) timer = duration;
+                }, 1000);
+            })(fifteenMinutes, display);
+
+            setTimeout(() => {
+                triggerSale();
+                setInterval(triggerSale, 8000);
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
